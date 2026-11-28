@@ -213,3 +213,66 @@ body {
 .drive-viewer.hidden {
   display: none;
 }
+
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #071b1b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.welcome-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 35px 25px;
+  text-align: center;
+  background: #102b2a;
+  border: 1px solid #20514c;
+  border-radius: 22px;
+}
+
+.welcome-card h1 {
+  color: #5eead4;
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.welcome-card p {
+  color: #a5c6c2;
+  margin-bottom: 35px;
+}
+
+.welcome-card h2 {
+  color: white;
+  font-size: 21px;
+  margin-bottom: 25px;
+}
+
+.welcome-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.welcome-buttons button {
+  flex: 1;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background: #0d9488;
+  color: white;
+}
+
+#noBtn {
+  background: #24413e;
+  color: white;
+}
