@@ -1,49 +1,58 @@
-
-/* CINEMATIC INTRO */
+/* =================================
+   CINEMATIC INTRO
+================================= */
 
 const introScreen = document.getElementById("introScreen");
 const loadingBar = document.getElementById("loadingBar");
 const loadingPercent = document.getElementById("loadingPercent");
 const loadingNote = document.getElementById("loadingNote");
-const loadingArea = document.getElementById("loadingArea");
 const introQuestion = document.getElementById("introQuestion");
 
 const yesBtn = document.getElementById("yesBtn");
 const noBtn = document.getElementById("noBtn");
+const mainWebsite = document.getElementById("mainWebsite");
 
 let progress = 0;
 
-const loadingTimer = setInterval(() => {
-  progress += Math.floor(Math.random() * 5) + 2;
+const loadingMessages = [
+  "PREPARING CLASS PORTAL",
+  "CONNECTING TO CLASSROOM",
+  "LOADING RESOURCES",
+  "CHECKING ACCESS",
+  "SYSTEM READY"
+];
+
+const introInterval = setInterval(() => {
+  progress += Math.floor(Math.random() * 4) + 1;
 
   if (progress >= 100) {
     progress = 100;
-    clearInterval(loadingTimer);
+    clearInterval(introInterval);
 
-    loadingNote.textContent = "System ready.";
+    loadingNote.textContent = "SYSTEM READY";
+    introQuestion.classList.add("show");
+  } else {
+    const messageIndex = Math.min(
+      Math.floor(progress / 25),
+      loadingMessages.length - 1
+    );
 
-    setTimeout(() => {
-      loadingArea.classList.add("hidden");
-      introQuestion.classList.remove("hidden");
-    }, 500);
+    loadingNote.textContent = loadingMessages[messageIndex];
   }
 
   loadingBar.style.width = progress + "%";
   loadingPercent.textContent = progress + "%";
 
-  if (progress >= 30 && progress < 65) {
-    loadingNote.textContent = "Loading class portal...";
-  } else if (progress >= 65 && progress < 100) {
-    loadingNote.textContent = "Preparing your experience...";
-  }
 }, 100);
 
 yesBtn.addEventListener("click", () => {
-  introScreen.classList.add("exit-intro");
+  introScreen.classList.add("hide");
 
   setTimeout(() => {
     introScreen.style.display = "none";
-  }, 850);
+    mainWebsite.classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }, 900);
 });
 
 noBtn.addEventListener("click", () => {
@@ -51,7 +60,9 @@ noBtn.addEventListener("click", () => {
 });
 
 
-/* NSTP GOOGLE DRIVE FOLDER */
+/* =================================
+   NSTP GOOGLE DRIVE FOLDER
+================================= */
 
 const openNstp = document.getElementById("openNstp");
 const closeNstp = document.getElementById("closeNstp");
@@ -60,10 +71,12 @@ const nstpFrame = document.getElementById("nstpFrame");
 const driveLoading = document.getElementById("driveLoading");
 const viewUploads = document.getElementById("viewUploads");
 
+let nstpLoaded = false;
+
 openNstp.addEventListener("click", () => {
   nstpViewer.classList.remove("hidden");
 
-  if (!nstpFrame.src || nstpFrame.src === window.location.href) {
+  if (!nstpLoaded) {
     driveLoading.classList.remove("hidden");
     nstpFrame.src = nstpFrame.dataset.src;
   }
@@ -75,11 +88,13 @@ openNstp.addEventListener("click", () => {
 });
 
 nstpFrame.addEventListener("load", () => {
+  nstpLoaded = true;
   driveLoading.classList.add("hidden");
 });
 
 closeNstp.addEventListener("click", () => {
   nstpViewer.classList.add("hidden");
+
   openNstp.scrollIntoView({
     behavior: "smooth",
     block: "center"
