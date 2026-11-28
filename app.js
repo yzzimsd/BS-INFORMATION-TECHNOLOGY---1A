@@ -13,6 +13,7 @@ const yesBtn = document.getElementById("yesBtn");
 const noBtn = document.getElementById("noBtn");
 const mainWebsite = document.getElementById("mainWebsite");
 
+// FAST LOADING ANIMATION
 let progress = 0;
 
 const loadingMessages = [
@@ -29,13 +30,19 @@ const introInterval = setInterval(() => {
   if (progress >= 100) {
     progress = 100;
     clearInterval(introInterval);
+
     loadingNote.textContent = "SYSTEM READY";
-    introQuestion.classList.add("show");
+
+    setTimeout(() => {
+      introQuestion.classList.add("show");
+    }, 250);
+
   } else {
     const messageIndex = Math.min(
       Math.floor(progress / 25),
       loadingMessages.length - 1
     );
+
     loadingNote.textContent = loadingMessages[messageIndex];
   }
 
@@ -44,6 +51,8 @@ const introInterval = setInterval(() => {
 
 }, 100);
 
+
+// YES - ENTER WEBSITE
 yesBtn.addEventListener("click", () => {
   introScreen.classList.add("hide");
 
@@ -54,6 +63,8 @@ yesBtn.addEventListener("click", () => {
   }, 900);
 });
 
+
+// NO - EXIT
 noBtn.addEventListener("click", () => {
   window.history.back();
 });
@@ -72,11 +83,19 @@ const viewUploads = document.getElementById("viewUploads");
 
 let nstpLoaded = false;
 
+
+// OPEN NSTP FOLDER
 openNstp.addEventListener("click", () => {
   nstpViewer.classList.remove("hidden");
 
   if (!nstpLoaded) {
     driveLoading.classList.remove("hidden");
+
+    nstpFrame.addEventListener("load", () => {
+      nstpLoaded = true;
+      driveLoading.classList.add("hidden");
+    }, { once: true });
+
     nstpFrame.src = nstpFrame.dataset.src;
   }
 
@@ -86,11 +105,8 @@ openNstp.addEventListener("click", () => {
   });
 });
 
-nstpFrame.addEventListener("load", () => {
-  nstpLoaded = true;
-  driveLoading.classList.add("hidden");
-});
 
+// CLOSE NSTP FOLDER
 closeNstp.addEventListener("click", () => {
   nstpViewer.classList.add("hidden");
 
@@ -100,6 +116,8 @@ closeNstp.addEventListener("click", () => {
   });
 });
 
+
+// VIEW SUBMISSIONS BUTTON
 viewUploads.addEventListener("click", () => {
   openNstp.click();
 });
