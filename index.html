@@ -1,99 +1,106 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BSIT 1A | Shared Files</title>
+  <meta name="theme-color" content="#0c0712">
+  <title>BSIT 1A | Class Portal</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
   <!-- CINEMATIC INTRO -->
-  <section id="introScreen">
-    <div class="intro-glow glow-one"></div>
-    <div class="intro-glow glow-two"></div>
-
+  <section id="introScreen" class="intro-screen">
     <div class="intro-content">
-      <div class="intro-logo">B<span>1</span>A</div>
-      <p class="system-label">WELCOME TO THE SYSTEM</p>
-      <h1 class="intro-title">BSIT <span>1A</span></h1>
-      <p class="intro-subtitle">OUR CLASS • OUR FILES • OUR WORKS</p>
+
+      <div class="intro-top">
+        <div class="intro-logo">BSIT<span>1A</span></div>
+        <p class="intro-subtitle">BACHELOR OF SCIENCE IN INFORMATION TECHNOLOGY</p>
+      </div>
+
+      <div class="system-status">
+        <span class="status-dot"></span>
+        SYSTEM INITIALIZING
+      </div>
 
       <div class="loading-area" id="loadingArea">
-        <div class="loading-info">
-          <span>SYSTEM INITIALIZING</span>
+        <div class="loading-text">
+          <span id="loadingNote">PREPARING CLASS PORTAL</span>
           <span id="loadingPercent">0%</span>
         </div>
+
         <div class="loading-track">
-          <div id="loadingBar"></div>
+          <div class="loading-bar" id="loadingBar"></div>
         </div>
-        <p class="loading-note" id="loadingNote">Preparing your experience...</p>
+
+        <p class="loading-caption">PLEASE WAIT WHILE THE SYSTEM STARTS</p>
       </div>
 
-      <div class="intro-question hidden" id="introQuestion">
-        <p class="question-label">IDENTITY VERIFICATION</p>
-        <h2>ARE YOU A BSIT 1A?</h2>
+      <div class="intro-question" id="introQuestion">
+        <p class="question-label">ACCESS VERIFICATION</p>
+        <h1>ARE YOU A <span>BSIT 1A?</span></h1>
         <p class="question-description">
-          Confirm your identity to enter our class space.
+          Confirm your class access to continue.
         </p>
+
         <div class="intro-buttons">
-          <button id="yesBtn">YES — ENTER <span>→</span></button>
-          <button id="noBtn">NO — EXIT</button>
+          <button id="yesBtn">YES, ENTER →</button>
+          <button id="noBtn">NO, GO BACK</button>
         </div>
       </div>
 
-      <p class="intro-footer">BSIT 1A • CLASS PORTAL</p>
+      <p class="intro-footer">BSIT 1A CLASS PORTAL · 2026</p>
     </div>
   </section>
 
   <!-- MAIN WEBSITE -->
-  <div id="mainWebsite">
+  <main id="mainWebsite" class="hidden">
 
-    <header class="header">
-      <div>
-        <p class="header-label">CLASS PORTAL</p>
-        <h1>BSIT <span>1A</span></h1>
-        <p>Our Class • Our Files • Our Works</p>
-      </div>
-      <button id="searchBtn" aria-label="Search">⌕</button>
-    </header>
+    <div class="container">
 
-    <main class="container">
+      <!-- HEADER -->
+      <header class="header">
+        <a href="#" class="header-logo">BSIT<span>1A.</span></a>
+        <span class="header-label">CLASS PORTAL</span>
+      </header>
 
+      <!-- WELCOME -->
       <section class="welcome-section">
-        <p class="section-label">WELCOME BACK</p>
-        <h2>Our Shared Space</h2>
-        <p>Everything we need, all in one place.</p>
+        <p class="section-label">WELCOME TO OUR CLASS</p>
+        <h1>One Class.<br><span>One Community.</span></h1>
+        <p>
+          Welcome to the official BSIT 1A class portal.
+          A shared space for our files, activities, and class resources.
+        </p>
       </section>
 
-      <!-- GOOGLE DRIVE FOLDERS -->
+      <!-- CLASS FOLDERS -->
       <section class="folders-section">
         <div class="section-heading">
           <div>
-            <p class="section-label">CLASS STORAGE</p>
-            <h2>Our Folders</h2>
+            <p class="section-label">YOUR CLASSROOM</p>
+            <h2>Class Folders</h2>
           </div>
-          <span class="drive-icon">☁</span>
         </div>
 
         <button class="drive-folder-card" id="openNstp">
           <span class="folder-emoji">📁</span>
           <span class="folder-card-info">
             <strong>NSTP SURVEYS</strong>
-            <small>View and submit your NSTP files</small>
+            <small>View and access submitted class files</small>
           </span>
           <span class="folder-arrow">→</span>
         </button>
 
+        <!-- DRIVE VIEWER -->
         <div id="nstpViewer" class="drive-viewer hidden">
 
           <div class="viewer-heading">
             <div>
-              <p class="section-label">SHARED GOOGLE DRIVE</p>
-              <h3>📁 NSTP SURVEYS</h3>
+              <p class="section-label">GOOGLE DRIVE</p>
+              <h3>NSTP SURVEYS</h3>
             </div>
-            <button id="closeNstp" class="close-button">✕</button>
+            <button id="closeNstp" class="close-button" aria-label="Close folder">✕</button>
           </div>
 
           <a
@@ -101,62 +108,65 @@
             class="upload-drive-button"
             href="https://drive.google.com/drive/folders/1Amy6Uo37KUnvS-ycH4PLZcm9tjoSqXh7"
             target="_blank"
-            rel="noopener">
-            📤 UPLOAD / ATTACH FILE
+            rel="noopener"
+          >
+            OPEN FOLDER TO UPLOAD FILES ↗
           </a>
 
           <p class="upload-hint">
-            Tap the button to upload your file to the shared NSTP folder.
+            Tap the button to open Google Drive and upload your files.
           </p>
 
           <div id="driveLoading" class="drive-loading">
             <div class="loader"></div>
-            <p>Loading NSTP files...</p>
+            LOADING FOLDER...
           </div>
 
           <iframe
             id="nstpFrame"
-            title="NSTP SURVEYS Google Drive"
+            title="NSTP Surveys Google Drive folder"
             data-src="https://drive.google.com/embeddedfolderview?id=1Amy6Uo37KUnvS-ycH4PLZcm9tjoSqXh7#grid"
-            width="100%"
-            height="550">
-          </iframe>
+            loading="lazy"
+          ></iframe>
 
           <p class="viewer-note">
-            If the files do not appear here, open the folder directly in Google Drive.
+            If the folder preview does not load, use the Open Folder button above.
           </p>
-
         </div>
 
         <a
           class="main-drive-link"
           href="https://drive.google.com/drive/folders/13NnGL569ZyHU6IEnFGNSwQTXiLBkdTQx"
           target="_blank"
-          rel="noopener">
-          Open Main BSIT 1A Drive →
+          rel="noopener"
+        >
+          Open Main BSIT 1A Google Drive Folder ↗
         </a>
       </section>
 
-      <!-- UPLOADS INFORMATION -->
+      <!-- UPLOAD INFORMATION -->
       <section class="uploads-section">
-        <p class="section-label">SUBMISSIONS</p>
-        <h2>Uploads</h2>
+        <p class="section-label">SHARE YOUR WORK</p>
+        <h2>Class Submissions</h2>
         <p>
-          All files submitted to NSTP SURVEYS are stored in our shared
-          Google Drive folder.
+          Need to submit a file? Open the NSTP SURVEYS folder
+          and upload your document through Google Drive.
         </p>
+
         <button id="viewUploads" class="secondary-button">
-          VIEW UPLOADED FILES →
+          VIEW NSTP SURVEYS →
         </button>
       </section>
 
-    </main>
+      <!-- FOOTER -->
+      <footer class="footer">
+        <p>MADE FOR BSIT 1A</p>
+        <p>Learn. Create. Collaborate.</p>
+        <p>© 2026 BSIT 1A CLASS PORTAL</p>
+      </footer>
 
-    <footer class="site-footer">
-      MADE FOR BSIT 1A 💜
-    </footer>
-
-  </div>
+    </div>
+  </main>
 
   <script src="app.js"></script>
 </body>
