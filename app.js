@@ -1,4 +1,3 @@
-
 /* CINEMATIC INTRO */
 
 const introScreen = document.getElementById("introScreen");
