@@ -24,10 +24,12 @@ createFolder.addEventListener("click", () => {
   if (!name || !name.trim()) return;
 
   folders.push({
-    id: Date.now(),
-    name: name.trim(),
-    files: []
-  });
+  id: Date.now(),
+  name: name.trim(),
+  files: []
+});
+
+saveFolders();
 
   addMenu.classList.add("hidden");
   renderFiles();
