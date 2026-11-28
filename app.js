@@ -171,14 +171,18 @@ closeDrive.addEventListener("click", () => {
   openDrive.classList.remove("hidden");
 });
 
-const welcomeScreen = document.getElementById("welcomeScreen");
-const yesBtn = document.getElementById("yesBtn");
-const noBtn = document.getElementById("noBtn");
+const introScreen = document.getElementById("introScreen");
+const introYes = document.getElementById("yesBtn");
+const introNo = document.getElementById("noBtn");
 
-yesBtn.addEventListener("click", () => {
-  welcomeScreen.style.display = "none";
+introYes.addEventListener("click", () => {
+  introScreen.classList.add("exit-intro");
+
+  setTimeout(() => {
+    introScreen.style.display = "none";
+  }, 700);
 });
 
-noBtn.addEventListener("click", () => {
+introNo.addEventListener("click", () => {
   window.history.back();
 });
