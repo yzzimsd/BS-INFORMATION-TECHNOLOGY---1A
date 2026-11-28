@@ -7,8 +7,12 @@ const fileList = document.getElementById("fileList");
 const fileCount = document.getElementById("fileCount");
 const searchBtn = document.getElementById("searchBtn");
 
-let folders = [];
+let folders = JSON.parse(localStorage.getItem("bsit1a_folders")) || [];
 let currentFolder = null;
+
+function saveFolders() {
+  localStorage.setItem("bsit1a_folders", JSON.stringify(folders));
+}
 
 addButton.addEventListener("click", () => {
   addMenu.classList.toggle("hidden");
