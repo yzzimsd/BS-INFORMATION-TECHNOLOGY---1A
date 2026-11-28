@@ -1,8 +1,326 @@
 
-/* GOOGLE DRIVE FOLDER SECTION */
+/* =================================
+   BSIT 1A WEBSITE - COMPLETE STYLE
+   PURPLE CINEMATIC THEME
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #0c0712;
+  --panel: #1a1028;
+  --panel-light: #241433;
+  --purple: #9333ea;
+  --purple-light: #c084fc;
+  --text: #f3e8ff;
+  --muted: #ad91c9;
+  --border: #593579;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* =================================
+   CINEMATIC INTRO
+================================= */
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 45%, #351451 0%, #170b24 45%, #08050d 100%);
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.intro-screen::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: #9333ea;
+  filter: blur(160px);
+  opacity: 0.18;
+  animation: introGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes introGlow {
+  from {
+    transform: scale(0.8);
+    opacity: 0.12;
+  }
+  to {
+    transform: scale(1.3);
+    opacity: 0.3;
+  }
+}
+
+.intro-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  animation: introAppear 1.2s ease;
+}
+
+@keyframes introAppear {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.intro-logo {
+  font-size: clamp(55px, 14vw, 90px);
+  font-weight: 900;
+  letter-spacing: -5px;
+  color: white;
+  text-shadow: 0 0 35px #a855f7;
+}
+
+.intro-logo span {
+  color: var(--purple-light);
+}
+
+.intro-subtitle {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+.loading-area {
+  margin: 45px auto 35px;
+  max-width: 280px;
+}
+
+.loading-text {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: var(--purple-light);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.loading-track {
+  width: 100%;
+  height: 4px;
+  background: #39234e;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.loading-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #7e22ce, #d8b4fe);
+  box-shadow: 0 0 15px #c084fc;
+  transition: width 0.2s;
+}
+
+.loading-note {
+  margin-top: 12px;
+  color: #9575b3;
+  font-size: 10px;
+}
+
+.intro-question {
+  margin-top: 35px;
+}
+
+.intro-question h2 {
+  font-size: clamp(22px, 6vw, 32px);
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.intro-question p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.intro-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.intro-buttons button {
+  flex: 1;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  color: white;
+  border: none;
+  background: linear-gradient(135deg, #9333ea, #6b21a8);
+  box-shadow: 0 5px 25px #9333ea55;
+}
+
+#noBtn {
+  color: #d8b4fe;
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+.intro-buttons button:active {
+  transform: scale(0.96);
+}
+
+/* =================================
+   MAIN WEBSITE
+================================= */
+
+#mainWebsite {
+  min-height: 100vh;
+  animation: mainAppear 1s ease;
+}
+
+@keyframes mainAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px 20px 60px;
+}
+
+/* HEADER */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0 25px;
+  border-bottom: 1px solid #39234e;
+}
+
+.header-logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.header-logo span {
+  color: var(--purple-light);
+}
+
+.header-label {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* WELCOME SECTION */
+
+.welcome-section {
+  position: relative;
+  margin-top: 35px;
+  padding: 35px 25px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at top right, #51216f66, transparent 55%),
+    linear-gradient(135deg, #21132f, #120b1c);
+}
+
+.welcome-section::after {
+  content: "1A";
+  position: absolute;
+  right: 10px;
+  bottom: -45px;
+  font-size: 180px;
+  font-weight: 900;
+  color: #ffffff08;
+  pointer-events: none;
+}
+
+.welcome-section h1 {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(28px, 7vw, 45px);
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.welcome-section h1 span {
+  color: var(--purple-light);
+}
+
+.welcome-section p {
+  position: relative;
+  z-index: 1;
+  max-width: 500px;
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.section-label {
+  color: var(--purple-light);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+/* =================================
+   GOOGLE DRIVE FOLDER SECTION
+================================= */
 
 .folders-section {
-  margin-top: 30px;
+  margin-top: 35px;
 }
 
 .section-heading {
@@ -14,6 +332,7 @@
 
 .section-heading h2 {
   font-size: 22px;
+  font-weight: 800;
 }
 
 .drive-folder-card {
@@ -22,12 +341,20 @@
   align-items: center;
   gap: 15px;
   padding: 20px;
-  background: #1a1028;
-  border: 1px solid #593579;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: 15px;
-  color: #eadbfa;
+  color: var(--text);
   text-align: left;
   cursor: pointer;
+  transition: 0.3s;
+}
+
+.drive-folder-card:hover {
+  background: var(--panel-light);
+  border-color: var(--purple-light);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #9333ea22;
 }
 
 .folder-emoji {
@@ -46,20 +373,22 @@
 }
 
 .folder-card-info small {
-  color: #ad91c9;
+  color: var(--muted);
   font-size: 12px;
 }
 
 .folder-arrow {
-  color: #c084fc;
+  color: var(--purple-light);
   font-size: 24px;
 }
+
+/* DRIVE VIEWER */
 
 .drive-viewer {
   margin-top: 18px;
   padding: 15px;
   background: #170e25;
-  border: 1px solid #593579;
+  border: 1px solid var(--border);
   border-radius: 15px;
   overflow: hidden;
 }
@@ -72,17 +401,19 @@
 }
 
 .viewer-heading h3 {
-  color: #eadbfa;
+  color: var(--text);
+  font-size: 17px;
 }
 
 .close-button {
   width: 36px;
   height: 36px;
-  border: 1px solid #593579;
+  border: 1px solid var(--border);
   background: #29163e;
   color: #d8b4fe;
   border-radius: 9px;
   cursor: pointer;
+  font-size: 18px;
 }
 
 .upload-drive-button {
@@ -97,11 +428,16 @@
   font-weight: bold;
   font-size: 13px;
   box-shadow: 0 5px 20px #9333ea33;
+  transition: 0.3s;
+}
+
+.upload-drive-button:active {
+  transform: scale(0.98);
 }
 
 .upload-hint,
 .viewer-note {
-  color: #ad91c9;
+  color: var(--muted);
   font-size: 11px;
   line-height: 1.6;
   margin: 12px 0;
@@ -119,15 +455,15 @@
 .drive-loading {
   padding: 35px 10px;
   text-align: center;
-  color: #c084fc;
+  color: var(--purple-light);
   font-size: 12px;
 }
 
 .loader {
   width: 35px;
   height: 35px;
-  border: 3px solid #593579;
-  border-top-color: #c084fc;
+  border: 3px solid var(--border);
+  border-top-color: var(--purple-light);
   border-radius: 50%;
   margin: 0 auto 12px;
   animation: driveSpin 0.8s linear infinite;
@@ -142,28 +478,33 @@
 .main-drive-link {
   display: block;
   margin-top: 17px;
-  color: #c084fc;
+  color: var(--purple-light);
   font-size: 13px;
   text-align: center;
   text-decoration: none;
 }
 
+/* =================================
+   UPLOADS SECTION
+================================= */
+
 .uploads-section {
   margin-top: 35px;
   padding: 22px;
-  background: #1a1028;
+  background: var(--panel);
   border: 1px solid #392052;
   border-radius: 15px;
 }
 
 .uploads-section h2 {
   margin-bottom: 10px;
+  font-size: 20px;
 }
 
 .uploads-section > p:not(.section-label) {
-  color: #ad91c9;
+  color: var(--muted);
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 .secondary-button {
@@ -172,8 +513,113 @@
   padding: 14px;
   background: #29163e;
   color: #d8b4fe;
-  border: 1px solid #593579;
+  border: 1px solid var(--border);
   border-radius: 9px;
   font-weight: bold;
   cursor: pointer;
+}
+
+/* =================================
+   GENERAL BUTTONS
+================================= */
+
+button {
+  font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--purple-light);
+  outline-offset: 4px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+  margin-top: 50px;
+  padding: 25px 10px;
+  text-align: center;
+  border-top: 1px solid #39234e;
+}
+
+.footer p {
+  color: #9575b3;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+  .container {
+    padding: 18px 15px 45px;
+  }
+
+  .header {
+    padding-bottom: 18px;
+  }
+
+  .header-logo {
+    font-size: 20px;
+  }
+
+  .header-label {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .welcome-section {
+    padding: 28px 20px;
+  }
+
+  .welcome-section::after {
+    font-size: 130px;
+  }
+
+  .section-heading h2 {
+    font-size: 19px;
+  }
+
+  .drive-folder-card {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .folder-emoji {
+    font-size: 30px;
+  }
+
+  .folder-card-info strong {
+    font-size: 13px;
+  }
+
+  .drive-viewer {
+    padding: 10px;
+  }
+
+  .drive-viewer iframe {
+    min-height: 450px;
+  }
+
+  .intro-question h2 {
+    font-size: 25px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-top: 35px;
+  }
+
+  .welcome-section {
+    padding: 50px;
+  }
 }
