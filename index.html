@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,7 +16,6 @@
 
     <div class="intro-content">
       <div class="intro-logo">B<span>1</span>A</div>
-
       <p class="system-label">WELCOME TO THE SYSTEM</p>
       <h1 class="intro-title">BSIT <span>1A</span></h1>
       <p class="intro-subtitle">OUR CLASS • OUR FILES • OUR WORKS</p>
@@ -37,7 +37,6 @@
         <p class="question-description">
           Confirm your identity to enter our class space.
         </p>
-
         <div class="intro-buttons">
           <button id="yesBtn">YES — ENTER <span>→</span></button>
           <button id="noBtn">NO — EXIT</button>
@@ -62,59 +61,96 @@
 
     <main class="container">
 
-      <div class="welcome-section">
+      <section class="welcome-section">
         <p class="section-label">WELCOME BACK</p>
         <h2>Our Shared Space</h2>
         <p>Everything we need, all in one place.</p>
-      </div>
+      </section>
 
-      <div class="toolbar">
-        <h2>My Folders</h2>
-        <span id="fileCount">0 folders</span>
-      </div>
-
-      <div id="fileList" class="file-list">
-        <p class="empty">No folders yet. Tap + to create one.</p>
-      </div>
-
-      <section class="drive-section">
-        <div class="drive-heading">
+      <!-- GOOGLE DRIVE FOLDERS -->
+      <section class="folders-section">
+        <div class="section-heading">
           <div>
             <p class="section-label">CLASS STORAGE</p>
-            <h2>Shared Files</h2>
-            <p>Access our BSIT 1A Google Drive folder.</p>
+            <h2>Our Folders</h2>
           </div>
           <span class="drive-icon">☁</span>
         </div>
 
-        <button id="openDrive" class="drive-button">
-          📁 Open BSIT 1A Shared Files
+        <button class="drive-folder-card" id="openNstp">
+          <span class="folder-emoji">📁</span>
+          <span class="folder-card-info">
+            <strong>NSTP SURVEYS</strong>
+            <small>View and submit your NSTP files</small>
+          </span>
+          <span class="folder-arrow">→</span>
         </button>
 
-        <div id="driveViewer" class="drive-viewer hidden">
-          <button id="closeDrive" class="back-button">
-            ← Back
-          </button>
+        <div id="nstpViewer" class="drive-viewer hidden">
+
+          <div class="viewer-heading">
+            <div>
+              <p class="section-label">SHARED GOOGLE DRIVE</p>
+              <h3>📁 NSTP SURVEYS</h3>
+            </div>
+            <button id="closeNstp" class="close-button">✕</button>
+          </div>
+
+          <a
+            id="uploadNstp"
+            class="upload-drive-button"
+            href="https://drive.google.com/drive/folders/1Amy6Uo37KUnvS-ycH4PLZcm9tjoSqXh7"
+            target="_blank"
+            rel="noopener">
+            📤 UPLOAD / ATTACH FILE
+          </a>
+
+          <p class="upload-hint">
+            Tap the button to upload your file to the shared NSTP folder.
+          </p>
+
+          <div id="driveLoading" class="drive-loading">
+            <div class="loader"></div>
+            <p>Loading NSTP files...</p>
+          </div>
 
           <iframe
-            src="https://drive.google.com/embeddedfolderview?id=13NnGL569ZyHU6IEnFGNSwQTXiLBkdTQx#grid"
+            id="nstpFrame"
+            title="NSTP SURVEYS Google Drive"
+            data-src="https://drive.google.com/embeddedfolderview?id=1Amy6Uo37KUnvS-ycH4PLZcm9tjoSqXh7#grid"
             width="100%"
-            height="600"
-            title="BSIT 1A Google Drive">
+            height="550">
           </iframe>
+
+          <p class="viewer-note">
+            If the files do not appear here, open the folder directly in Google Drive.
+          </p>
+
         </div>
+
+        <a
+          class="main-drive-link"
+          href="https://drive.google.com/drive/folders/13NnGL569ZyHU6IEnFGNSwQTXiLBkdTQx"
+          target="_blank"
+          rel="noopener">
+          Open Main BSIT 1A Drive →
+        </a>
+      </section>
+
+      <!-- UPLOADS INFORMATION -->
+      <section class="uploads-section">
+        <p class="section-label">SUBMISSIONS</p>
+        <h2>Uploads</h2>
+        <p>
+          All files submitted to NSTP SURVEYS are stored in our shared
+          Google Drive folder.
+        </p>
+        <button id="viewUploads" class="secondary-button">
+          VIEW UPLOADED FILES →
+        </button>
       </section>
 
     </main>
-
-    <button class="add-button" id="addButton">+</button>
-
-    <div class="menu hidden" id="addMenu">
-      <button id="createFolder">📁 New Folder</button>
-      <button id="uploadFile">📤 Upload File</button>
-    </div>
-
-    <input type="file" id="fileInput" hidden multiple>
 
     <footer class="site-footer">
       MADE FOR BSIT 1A 💜
