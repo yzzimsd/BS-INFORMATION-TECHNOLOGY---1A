@@ -156,3 +156,17 @@ searchBtn.addEventListener("click", () => {
 });
 
 renderFiles();
+
+const openDrive = document.getElementById("openDrive");
+const closeDrive = document.getElementById("closeDrive");
+const driveViewer = document.getElementById("driveViewer");
+
+openDrive.addEventListener("click", () => {
+  driveViewer.classList.remove("hidden");
+  openDrive.classList.add("hidden");
+});
+
+closeDrive.addEventListener("click", () => {
+  driveViewer.classList.add("hidden");
+  openDrive.classList.remove("hidden");
+});
