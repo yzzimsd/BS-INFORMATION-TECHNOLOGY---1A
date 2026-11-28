@@ -1,3 +1,58 @@
+
+/* CINEMATIC INTRO */
+
+const introScreen = document.getElementById("introScreen");
+const loadingBar = document.getElementById("loadingBar");
+const loadingPercent = document.getElementById("loadingPercent");
+const loadingNote = document.getElementById("loadingNote");
+const loadingArea = document.getElementById("loadingArea");
+const introQuestion = document.getElementById("introQuestion");
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+let progress = 0;
+
+const loadingTimer = setInterval(() => {
+  progress += Math.floor(Math.random() * 5) + 2;
+
+  if (progress >= 100) {
+    progress = 100;
+    clearInterval(loadingTimer);
+
+    loadingNote.textContent = "System ready.";
+    
+    setTimeout(() => {
+      loadingArea.classList.add("hidden");
+      introQuestion.classList.remove("hidden");
+    }, 500);
+  }
+
+  loadingBar.style.width = progress + "%";
+  loadingPercent.textContent = progress + "%";
+
+  if (progress >= 30 && progress < 65) {
+    loadingNote.textContent = "Loading class portal...";
+  } else if (progress >= 65 && progress < 100) {
+    loadingNote.textContent = "Preparing your experience...";
+  }
+}, 100);
+
+yesBtn.addEventListener("click", () => {
+  introScreen.classList.add("exit-intro");
+
+  setTimeout(() => {
+    introScreen.style.display = "none";
+  }, 850);
+});
+
+noBtn.addEventListener("click", () => {
+  window.history.back();
+});
+
+
+/* FILE MANAGER */
+
 const addButton = document.getElementById("addButton");
 const addMenu = document.getElementById("addMenu");
 const createFolder = document.getElementById("createFolder");
@@ -11,7 +66,12 @@ let folders = JSON.parse(localStorage.getItem("bsit1a_folders")) || [];
 let currentFolder = null;
 
 function saveFolders() {
-  localStorage.setItem("bsit1a_folders", JSON.stringify(folders));
+  const folderData = folders.map(folder => ({
+    id: folder.id,
+    name: folder.name
+  }));
+
+  localStorage.setItem("bsit1a_folders", JSON.stringify(folderData));
 }
 
 addButton.addEventListener("click", () => {
@@ -24,18 +84,23 @@ createFolder.addEventListener("click", () => {
   if (!name || !name.trim()) return;
 
   folders.push({
-  id: Date.now(),
-  name: name.trim(),
-  files: []
-});
+    id: Date.now(),
+    name: name.trim(),
+    files: []
+  });
 
-saveFolders();
-
+  saveFolders();
   addMenu.classList.add("hidden");
   renderFiles();
 });
 
 uploadFile.addEventListener("click", () => {
+  if (currentFolder === null) {
+    alert("Please open a folder before uploading files.");
+    addMenu.classList.add("hidden");
+    return;
+  }
+
   fileInput.click();
   addMenu.classList.add("hidden");
 });
@@ -44,12 +109,6 @@ fileInput.addEventListener("change", () => {
   const selectedFiles = Array.from(fileInput.files);
 
   if (!selectedFiles.length) return;
-
-  if (currentFolder === null) {
-    alert("Please open a folder before adding documents.");
-    fileInput.value = "";
-    return;
-  }
 
   selectedFiles.forEach(file => {
     const url = URL.createObjectURL(file);
@@ -72,8 +131,11 @@ function renderFiles() {
     fileCount.textContent = folders.length + " folders";
 
     folders.forEach(folder => {
+      if (!folder.files) folder.files = [];
+
       const card = document.createElement("div");
       card.className = "file-card";
+
       card.innerHTML = `
         <div class="file-icon">📁</div>
         <div class="file-name"></div>
@@ -101,6 +163,7 @@ function renderFiles() {
     const back = document.createElement("button");
     back.className = "back-button";
     back.textContent = "← Back to folders";
+
     back.onclick = () => {
       currentFolder = null;
       renderFiles();
@@ -133,6 +196,9 @@ function renderFiles() {
   }
 }
 
+
+/* SEARCH */
+
 searchBtn.addEventListener("click", () => {
   const query = prompt("Search folder or file:");
 
@@ -145,7 +211,7 @@ searchBtn.addEventListener("click", () => {
       results.push("📁 " + folder.name);
     }
 
-    folder.files.forEach(file => {
+    (folder.files || []).forEach(file => {
       if (file.name.toLowerCase().includes(query.toLowerCase())) {
         results.push("📄 " + file.name + " (" + folder.name + ")");
       }
@@ -155,7 +221,8 @@ searchBtn.addEventListener("click", () => {
   alert(results.length ? results.join("\n") : "No results found.");
 });
 
-renderFiles();
+
+/* GOOGLE DRIVE VIEWER */
 
 const openDrive = document.getElementById("openDrive");
 const closeDrive = document.getElementById("closeDrive");
@@ -171,18 +238,5 @@ closeDrive.addEventListener("click", () => {
   openDrive.classList.remove("hidden");
 });
 
-const introScreen = document.getElementById("introScreen");
-const introYes = document.getElementById("yesBtn");
-const introNo = document.getElementById("noBtn");
 
-introYes.addEventListener("click", () => {
-  introScreen.classList.add("exit-intro");
-
-  setTimeout(() => {
-    introScreen.style.display = "none";
-  }, 700);
-});
-
-introNo.addEventListener("click", () => {
-  window.history.back();
-});
+renderFiles();
