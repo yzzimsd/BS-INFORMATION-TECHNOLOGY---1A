@@ -170,3 +170,15 @@ closeDrive.addEventListener("click", () => {
   driveViewer.classList.add("hidden");
   openDrive.classList.remove("hidden");
 });
+
+const welcomeScreen = document.getElementById("welcomeScreen");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+yesBtn.addEventListener("click", () => {
+  welcomeScreen.style.display = "none";
+});
+
+noBtn.addEventListener("click", () => {
+  window.history.back();
+});
