@@ -1,110 +1,156 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0c0712">
+  <meta name="theme-color" content="#090611">
   <title>BSIT 1A | Class Portal</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
   <!-- CINEMATIC INTRO -->
-  
-<section id="introScreen">
-  <div class="glow-one"></div>
-  <div class="glow-two"></div>
+  <section id="introScreen">
+    <div class="intro-orb orb-one"></div>
+    <div class="intro-orb orb-two"></div>
+    <div class="intro-grid"></div>
 
-  <div class="intro-content">
-
-    <div class="intro-logo">
-      B<span>1</span>A
-    </div>
-
-    <p class="intro-welcome">WELCOME TO THE SYSTEM</p>
-
-    <h1>BSIT <span>1A</span></h1>
-    <p class="intro-subtitle">BACHELOR OF SCIENCE IN INFORMATION TECHNOLOGY</p>
-
-    <div class="loading-area" id="loadingArea">
-      <div class="loading-info">
-        <span id="loadingNote">Loading class portal...</span>
-        <span id="loadingPercent">0%</span>
+    <div class="intro-content">
+      <div class="intro-top-label">
+        <span class="status-dot"></span>
+        CLASS PORTAL / 2026
       </div>
 
-      <div class="loading-track">
-        <div class="loading-bar" id="loadingBar"></div>
+      <div class="intro-logo">B<span>1</span>A</div>
+
+      <p class="intro-welcome">WELCOME TO THE DIGITAL CLASSROOM</p>
+
+      <h1>BSIT <span>1A</span></h1>
+
+      <p class="intro-subtitle">
+        BACHELOR OF SCIENCE IN INFORMATION TECHNOLOGY
+      </p>
+
+      <div class="loading-area">
+        <div class="loading-info">
+          <span id="loadingNote">INITIALIZING SYSTEM</span>
+          <span id="loadingPercent">0%</span>
+        </div>
+        <div class="loading-track">
+          <div id="loadingBar" class="loading-bar"></div>
+        </div>
+      </div>
+
+      <div class="intro-question" id="introQuestion">
+        <p class="question-label">ACCESS VERIFICATION</p>
+        <h2>ARE YOU A BSIT 1A?</h2>
+        <p>Enter our digital classroom.</p>
+
+        <div class="intro-buttons">
+          <button id="yesBtn">YES, ENTER <span>↗</span></button>
+          <button id="noBtn">NO, EXIT</button>
+        </div>
+      </div>
+
+      <div class="intro-bottom">
+        <span>EST. 2026</span>
+        <span>BSIT 1A COMMUNITY</span>
       </div>
     </div>
-
-    <div class="intro-question" id="introQuestion">
-      <h2>ARE YOU A BSIT 1A?</h2>
-      <p>Confirm your identity to continue.</p>
-
-      <div class="intro-buttons">
-        <button id="yesBtn">YES — ENTER →</button>
-        <button id="noBtn">NO — EXIT</button>
-      </div>
-    </div>
-
-    <p class="intro-footer">BSIT 1A • CLASS PORTAL</p>
-
-  </div>
-
   </section>
 
   <!-- MAIN WEBSITE -->
   <main id="mainWebsite" class="hidden">
 
+    <nav class="navbar">
+      <a href="#" class="brand">BSIT<span>1A</span><i>.</i></a>
+
+      <div class="nav-status">
+        <span class="status-dot"></span>
+        CLASS PORTAL ONLINE
+      </div>
+
+      <a href="#classroom" class="nav-link">EXPLORE ↗</a>
+    </nav>
+
     <div class="container">
 
-      <!-- HEADER -->
-      <header class="header">
-        <a href="#" class="header-logo">BSIT<span>1A.</span></a>
-        <span class="header-label">CLASS PORTAL</span>
-      </header>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-decoration">01 / WELCOME</div>
 
-      <!-- WELCOME -->
-      <section class="welcome-section">
-        <p class="section-label">WELCOME TO OUR CLASS</p>
-        <h1>One Class.<br><span>One Community.</span></h1>
-        <p>
-          Welcome to the official BSIT 1A class portal.
-          A shared space for our files, activities, and class resources.
-        </p>
+        <div class="hero-content">
+          <p class="section-label">
+            <span class="status-dot"></span>
+            THE DIGITAL HOME OF OUR CLASS
+          </p>
+
+          <h1>
+            One Class.<br>
+            <span>Infinite Possibilities.</span>
+          </h1>
+
+          <p class="hero-description">
+            Welcome to the official BSIT 1A class portal.
+            A shared space for our files, activities,
+            announcements, and class resources.
+          </p>
+
+          <a href="#classroom" class="primary-button">
+            EXPLORE CLASSROOM <span>↗</span>
+          </a>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-ring ring-one"></div>
+          <div class="visual-ring ring-two"></div>
+          <div class="visual-core">
+            <span>B</span>
+            <strong>1A</strong>
+          </div>
+          <div class="floating-tag tag-top">CREATIVE MINDS</div>
+          <div class="floating-tag tag-bottom">FUTURE IT PROFESSIONALS</div>
+        </div>
+
+        <div class="hero-bottom">
+          <span>WELCOME, BSIT 1A</span>
+          <span>SCROLL TO DISCOVER ↓</span>
+        </div>
       </section>
 
-      <!-- CLASS FOLDERS -->
-      <section class="folders-section">
+      <!-- CLASSROOM -->
+      <section id="classroom" class="classroom-section">
         <div class="section-heading">
           <div>
-            <p class="section-label">YOUR CLASSROOM</p>
-            <h2>Class Folders</h2>
+            <p class="section-label">02 / YOUR RESOURCES</p>
+            <h2>Our <span>Classroom.</span></h2>
           </div>
+          <p class="heading-note">
+            Everything we need, gathered in one place.
+          </p>
         </div>
 
         <button class="drive-folder-card" id="openNstp">
-          <span class="folder-emoji">📁</span>
-          <span class="folder-card-info">
+          <div class="folder-icon">↗</div>
+          <div class="folder-card-info">
+            <span class="card-category">GOOGLE DRIVE / FOLDER 01</span>
             <strong>NSTP SURVEYS</strong>
-            <small>View and access submitted class files</small>
-          </span>
-          <span class="folder-arrow">→</span>
+            <small>Access and upload class survey files.</small>
+          </div>
+          <span class="folder-arrow">↗</span>
         </button>
 
-        <!-- DRIVE VIEWER -->
         <div id="nstpViewer" class="drive-viewer hidden">
-
           <div class="viewer-heading">
             <div>
-              <p class="section-label">GOOGLE DRIVE</p>
+              <p class="section-label">GOOGLE DRIVE / CLASS FILES</p>
               <h3>NSTP SURVEYS</h3>
             </div>
-            <button id="closeNstp" class="close-button" aria-label="Close folder">✕</button>
+            <button id="closeNstp" class="close-button">✕</button>
           </div>
 
           <a
-            id="uploadNstp"
             class="upload-drive-button"
             href="https://drive.google.com/drive/folders/1Amy6Uo37KUnvS-ycH4PLZcm9tjoSqXh7"
             target="_blank"
@@ -114,7 +160,7 @@
           </a>
 
           <p class="upload-hint">
-            Tap the button to open Google Drive and upload your files.
+            Open Google Drive to view or upload your documents.
           </p>
 
           <div id="driveLoading" class="drive-loading">
@@ -130,7 +176,7 @@
           ></iframe>
 
           <p class="viewer-note">
-            If the folder preview does not load, use the Open Folder button above.
+            If the preview does not load, use the Open Folder button.
           </p>
         </div>
 
@@ -140,29 +186,42 @@
           target="_blank"
           rel="noopener"
         >
-          Open Main BSIT 1A Google Drive Folder ↗
+          <span>EXPLORE MAIN BSIT 1A DRIVE</span>
+          <span>↗</span>
         </a>
       </section>
 
-      <!-- UPLOAD INFORMATION -->
-      <section class="uploads-section">
-        <p class="section-label">SHARE YOUR WORK</p>
-        <h2>Class Submissions</h2>
-        <p>
-          Need to submit a file? Open the NSTP SURVEYS folder
-          and upload your document through Google Drive.
-        </p>
+      <!-- SUBMISSIONS -->
+      <section class="submission-section">
+        <div class="submission-content">
+          <p class="section-label">03 / COLLABORATION</p>
+          <h2>Made to share.<br><span>Built together.</span></h2>
+          <p>
+            Every activity, every output, and every contribution
+            helps our class grow. Keep everything organized
+            and accessible through our shared classroom.
+          </p>
 
-        <button id="viewUploads" class="secondary-button">
-          VIEW NSTP SURVEYS →
-        </button>
+          <button id="viewUploads" class="secondary-button">
+            VIEW CLASS SUBMISSIONS ↗
+          </button>
+        </div>
+
+        <div class="submission-art">
+          <div class="art-card art-card-back"></div>
+          <div class="art-card art-card-front">
+            <span>BSIT</span>
+            <strong>1A</strong>
+            <small>LEARN / CREATE / COLLABORATE</small>
+          </div>
+        </div>
       </section>
 
       <!-- FOOTER -->
       <footer class="footer">
-        <p>MADE FOR BSIT 1A</p>
-        <p>Learn. Create. Collaborate.</p>
-        <p>© 2026 BSIT 1A CLASS PORTAL</p>
+        <a href="#" class="brand">BSIT<span>1A</span><i>.</i></a>
+        <p>LEARN. CREATE. COLLABORATE.</p>
+        <small>© 2026 BSIT 1A CLASS PORTAL</small>
       </footer>
 
     </div>
