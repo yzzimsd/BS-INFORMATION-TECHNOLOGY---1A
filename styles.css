@@ -132,3 +132,56 @@ body {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* FOLDER AND FILE CARDS */
+
+.file-card {
+  background: #102b2a;
+  border: 1px solid #20514c;
+  border-radius: 15px;
+  padding: 18px 14px;
+  min-width: 0;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.file-card:hover {
+  background: #173c39;
+  transform: translateY(-3px);
+}
+
+.file-icon {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.file-name {
+  font-size: 14px;
+  font-weight: bold;
+  color: #d9f5ef;
+  overflow-wrap: anywhere;
+  margin-bottom: 8px;
+}
+
+.file-card small {
+  color: #8bb7b1;
+}
+
+.download-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #5eead4;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.back-button {
+  grid-column: 1 / -1;
+  background: #153735;
+  color: #5eead4;
+  border: 1px solid #28645e;
+  border-radius: 9px;
+  padding: 12px;
+  cursor: pointer;
+  text-align: left;
+}
