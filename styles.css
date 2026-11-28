@@ -197,3 +197,19 @@ body {
   border-radius: 12px;
   font-weight: bold;
 }
+.drive-viewer {
+  margin-top: 20px;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.drive-viewer iframe {
+  display: block;
+  border: none;
+  min-height: 600px;
+}
+
+.drive-viewer.hidden {
+  display: none;
+}
